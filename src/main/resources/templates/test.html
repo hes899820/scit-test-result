@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="ko" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Java 시험</title>
+    <style>
+        body { font-family: sans-serif; padding: 20px; line-height: 1.6; }
+        h1 { border-bottom: 2px solid #000; padding-bottom: 10px; }
+        fieldset { border: 1px solid #ccc; padding: 20px; margin-bottom: 20px; }
+        legend { font-weight: bold; font-size: 1.1em; }
+        .question { margin-top: 20px; font-weight: bold; }
+        .options { margin-left: 10px; }
+        input[type="text"], input[type="email"], input[type="password"] {
+            padding: 5px; margin: 5px 0; border: 1px solid #ccc;
+        }
+        button { padding: 10px 30px; cursor: pointer; background: #eee; border: 1px solid #999; }
+    </style>
+</head>
+<body>
+
+<h1> [ Java 시험 ] </h1>
+
+<script th:if="${errorMsg}">
+
+    alert("[[${errorMsg}]]" + " : [[${student?.email}]]");
+</script>
+
+<form th:action="@{/test}" method="post" onsubmit="return chkForm()">
+    <fieldset>
+        <legend>응시자 정보</legend>
+        이름 : <input type="text" name="name" id="name" th:value="${student?.name}"><br>
+        이메일 : <input type="email" name="email" id="email" th:value="${student?.email}"><br>
+        비밀번호 : <input type="password" name="password" id="password">
+    </fieldset>
+
+    <fieldset>
+        <legend>시험 문제</legend>
+
+        <p class="question">1번. Java에서 문자열(String) 내용 비교로 올바른 것은?</p>
+        <div class="options">
+            <input type="radio" name="answer1" value="1" th:checked="${student?.answer1 == 1}"> ① == <br>
+            <input type="radio" name="answer1" value="2" th:checked="${student?.answer1 == 2}"> ② equals() <br>
+            <input type="radio" name="answer1" value="3" th:checked="${student?.answer1 == 3}"> ③ compareTo() <br>
+            <input type="radio" name="answer1" value="4" th:checked="${student?.answer1 == 4}"> ④ != <br>
+        </div>
+        <hr>
+
+        <p class="question">2번. 오버로딩에 대한 설명으로 옳은 것은?</p>
+        <div class="options">
+            <input type="radio" name="answer2" value="1" th:checked="${student?.answer2 == 1}"> ① 반환 타입만 다르면 오버로딩이 된다. <br>
+            <input type="radio" name="answer2" value="2" th:checked="${student?.answer2 == 2}"> ② 접근 제어자가 같아야만 오버로딩이 된다. <br>
+            <input type="radio" name="answer2" value="3" th:checked="${student?.answer2 == 3}"> ③ 메서드 이름이 같고 매개변수 목록이 다르면 오버로딩이다. <br>
+            <input type="radio" name="answer2" value="4" th:checked="${student?.answer2 == 4}"> ④ static 메서드만 오버로딩할 수 있다. <br>
+        </div>
+        <hr>
+
+        <p class="question">3번. 배열 길이를 얻는 올바른 코드는?</p>
+        <div class="options">
+            <input type="radio" name="answer3" value="1" th:checked="${student?.answer3 == 1}"> ① arr.length <br>
+            <input type="radio" name="answer3" value="2" th:checked="${student?.answer3 == 2}"> ② arr.size() <br>
+            <input type="radio" name="answer3" value="3" th:checked="${student?.answer3 == 3}"> ③ arr.length() <br>
+            <input type="radio" name="answer3" value="4" th:checked="${student?.answer3 == 4}"> ④ arr.getLength() <br>
+        </div>
+        <hr>
+
+        <p class="question">4번. Java에서 클래스를 상속받을 때 사용하는 키워드는?</p>
+        <input type="text" name="answer4" id="answer4" th:value="${student?.answer4}">
+
+        <p class="question">5번. 예외가 발생할 가능성이 있는 코드를 감싸서 예외를 처리할 때 사용하는 키워드는?</p>
+        <input type="text" name="answer5" id="answer5" th:value="${student?.answer5}">
+    </fieldset>
+
+    <button type="submit">제출</button>
+</form>
+
+<script>
+    function chkForm() {
+        const name = document.getElementById('name').value.trim();
+        const email = document.getElementById('email').value.trim();
+        const password = document.getElementById('password').value.trim();
+
+        // 라디오 버튼 (1, 2, 3번)
+        const a1 = document.querySelector('input[name="answer1"]:checked');
+        const a2 = document.querySelector('input[name="answer2"]:checked');
+        const a3 = document.querySelector('input[name="answer3"]:checked');
+
+        // 주관식 (4, 5번)
+        const a4 = document.getElementById('answer4').value.trim();
+        const a5 = document.getElementById('answer5').value.trim();
+
+        if (!name || !email || !password || !a1 || !a2 || !a3 || !a4 || !a5) {
+            alert("모든 항목을 입력하거나 선택해야 합니다!");
+            return false;
+        }
+        return true;
+    }
+</script>
+
+</body>
+</html>

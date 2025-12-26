@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="ko" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Java 시험 응시 결과</title>
+    <style>
+        body { font-family: sans-serif; padding: 20px; }
+        h1 { font-size: 24px; font-weight: bold; margin-bottom: 15px; }
+
+        /* 정렬 링크 스타일 */
+        .sort-links { margin-bottom: 10px; font-size: 14px; }
+        .sort-links a { color: purple; text-decoration: underline; margin-right: 5px; }
+
+        /* 테이블 스타일 */
+        table { width: 100%; border-collapse: collapse; border: 1px solid #333; }
+        th, td { border: 1px solid #666; padding: 8px; text-align: center; font-size: 14px; }
+        th { background-color: #f2f2f2; font-weight: bold; }
+
+        /* 삭제 버튼 (X) 스타일 */
+        .delete-btn { color: blue; text-decoration: underline; cursor: pointer; border: none; background: none; }
+    </style>
+</head>
+<body>
+
+<h1> [ Java 시험 응시 결과 ] </h1>
+
+<div class="sort-links">
+    <a th:href="@{/list(sort='date')}">응시일순</a> |
+    <a th:href="@{/list(sort='name')}">이름순</a> |
+    <a th:href="@{/list(sort='score')}">성적순</a>
+</div>
+
+<table>
+    <thead>
+    <tr>
+        <th>이름</th>
+        <th>이메일</th>
+        <th>1번</th>
+        <th>2번</th>
+        <th>3번</th>
+        <th>4번</th>
+        <th>5번</th>
+        <th>점수</th>
+        <th>응시일</th>
+        <th>결과</th>
+        <th>삭제</th>
+    </tr>
+    </thead>
+    <tbody>
+    <tr th:each="s : ${studentList}">
+        <td th:text="${s.name}">홍길동</td>
+        <td th:text="${s.email}">hong@test.com</td>
+        <td th:text="${s.answer1}">2</td>
+        <td th:text="${s.answer2}">3</td>
+        <td th:text="${s.answer3}">1</td>
+        <td th:text="${s.answer4}">extends</td>
+        <td th:text="${s.answer5}">try</td>
+        <td th:text="${s.score}">100</td>
+        <td th:text="${#temporals.format(s.testDate, 'yy.MM.dd HH:mm:ss')}">25.12.21 11:00:00</td>
+        <td th:text="${s.result}">Pass</td>
+        <td>
+            <a th:href="@{/deleteForm(id=${s.studentId})}"
+               class="delete-btn">X</a>
+        </td>
+    </tr>
+    <tr th:if="${#lists.isEmpty(studentList)}">
+        <td colspan="11">응시 결과가 없습니다.</td>
+    </tr>
+    </tbody>
+</table>
+
+</body>
+</html>
